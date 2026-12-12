@@ -70,7 +70,6 @@ h3{display:flex}
 .hint,.muted{color:var(--muted);font-size:.85rem;margin:0 0 10px}
 .empty{text-align:center;color:var(--muted);padding:32px 16px}
 .r{text-align:right} .c{text-align:center}
-.w36{width:44px}.w64{width:64px}.w70{width:76px}.w80{width:92px}.w100{width:112px}
 
 /* ===== Header ===== */
 .topbar{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -223,6 +222,21 @@ table.plain tfoot td{border-bottom:none;font-weight:600}
 .term-col{white-space:nowrap}
 .check{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.9rem;color:var(--muted);cursor:pointer;min-height:32px}
 .check input{width:1.1rem;height:1.1rem;min-height:0;accent-color:var(--accent);cursor:pointer}
+
+/* ===== Settings ===== */
+.narrow{max-width:760px;margin:0 auto}
+.page-title{margin:8px 0 14px}
+.field{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
+.inline{align-self:center;margin:0}
+table.scale{table-layout:fixed}
+table.scale th:nth-child(1){width:34%}table.scale th:nth-child(4){width:52px}
+table.scale th{padding:0 6px 8px}
+table.scale td{padding:4px 6px}
+table.scale input.r{text-align:right}
+table.scale tr.special td{padding:8px 6px}
+table.scale tr.special .gchip{min-width:44px}
+.danger-zone{border-color:color-mix(in srgb,var(--no) 35%,var(--line))}
+.danger-zone h3{color:var(--no)}
 
 /* ===== Layout ===== */
 .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
