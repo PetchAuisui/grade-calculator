@@ -1,6 +1,6 @@
 import Icon from '../icons'
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { cloudEnabled } from '../lib/supabase'
 
@@ -45,17 +45,18 @@ export default function LoginPage() {
   return (
     <div className="login-wrap">
     <div className="intro">
-      <h2>เกรดของคุณ ซิงก์ได้ทุกที่</h2>
+      <h2>เกรดของคุณ<br />เปิดดูได้ทุกเครื่อง</h2>
       <ul>
-        <li><Icon name="cloud" size="1.4em" /> บันทึกเทอม รายวิชา และคะแนนไว้บนคลาวด์</li>
-        <li><Icon name="phone" size="1.4em" /> เปิดดูและแก้ไขได้จากมือถือ แท็บเล็ต หรือคอมพิวเตอร์</li>
-        <li><Icon name="lock" size="1.4em" /> ข้อมูลของคุณเห็นได้เฉพาะคุณเท่านั้น</li>
-        <li><Icon name="trophy" size="1.4em" /> คำนวณ GPA รายเทอม GPAX รวม และเป้าหมายย้อนกลับ</li>
+        <li><span className="intro-ic"><Icon name="cloud" /></span> บันทึกเทอม รายวิชา และคะแนนไว้บนคลาวด์</li>
+        <li><span className="intro-ic"><Icon name="phone" /></span> แก้ไขได้จากมือถือ แท็บเล็ต หรือคอมพิวเตอร์</li>
+        <li><span className="intro-ic"><Icon name="lock" /></span> ข้อมูลของคุณเห็นได้เฉพาะคุณเท่านั้น</li>
       </ul>
     </div>
-    <form className="card auth" onSubmit={submit}>
-      <h2>{mode === 'in' ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก'}</h2>
-      <p className="hint">ล็อกอินแล้วข้อมูลเกรดจะซิงก์ไปทุกอุปกรณ์</p>
+    <form className="card auth" onSubmit={submit} aria-label={mode === 'in' ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก'}>
+      <div className="seg auth-mode" role="group" aria-label="เลือกการเข้าใช้">
+        <button type="button" aria-pressed={mode === 'in'} className={mode === 'in' ? 'on' : ''} onClick={() => { setMode('in'); setMsg(null); setConfirm('') }}>เข้าสู่ระบบ</button>
+        <button type="button" aria-pressed={mode === 'up'} className={mode === 'up' ? 'on' : ''} onClick={() => { setMode('up'); setMsg(null) }}>สมัครสมาชิก</button>
+      </div>
       {mode === 'up' && (
         <label>ชื่อ-นามสกุล
           <input required autoComplete="name" placeholder="เช่น สมชาย ใจดี" value={name} onChange={(e) => setName(e.target.value)} />
@@ -64,7 +65,7 @@ export default function LoginPage() {
       <label>อีเมล
         <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       </label>
-      <label>รหัสผ่าน
+      <label><span>รหัสผ่าน{mode === 'up' && <small> (อย่างน้อย 6 ตัว)</small>}</span>
         <input type="password" required minLength={6} autoComplete={mode === 'in' ? 'current-password' : 'new-password'}
           value={password} onChange={(e) => setPassword(e.target.value)} />
       </label>
@@ -74,10 +75,8 @@ export default function LoginPage() {
             value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         </label>
       )}
-      <button className="primary" disabled={busy}>{busy ? 'กำลังดำเนินการ…' : mode === 'in' ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก'}</button>
-      <button type="button" className="ghost" onClick={() => { setMode(mode === 'in' ? 'up' : 'in'); setMsg(null); setConfirm('') }}>
-        {mode === 'in' ? 'ยังไม่มีบัญชี? สมัครสมาชิก' : 'มีบัญชีแล้ว? เข้าสู่ระบบ'}
-      </button>
+      <button className="primary block" disabled={busy}>{busy ? 'กำลังดำเนินการ…' : mode === 'in' ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก'}</button>
+      <p className="hint center">ไม่ล็อกอินก็ใช้ได้ ข้อมูลจะเก็บในเครื่องนี้ <Link to="/terms">ใช้ต่อโดยไม่ล็อกอิน</Link></p>
       {msg && (
         <div className="modal-bg" onClick={closeMsg}>
           <div className="modal" role="alertdialog" onClick={(e) => e.stopPropagation()}>
