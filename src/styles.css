@@ -202,7 +202,9 @@ table.plain tfoot td{border-bottom:none;font-weight:600}
 .f-del:hover{color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
 .add-row{width:100%;margin-top:12px;border-style:dashed;color:var(--muted)}
 .add-row:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
-@media(max-width:600px){
+/* ตัดสินจากความกว้างของการ์ด ไม่ใช่ของจอ: จอ 820-1100px การ์ดอยู่คู่กับแผงเป้าหมายและแคบพอๆ กับมือถือ */
+.term-main{container-type:inline-size}
+@container (max-width: 560px){
   .course-head{display:none}
   /* 12 คอลัมน์: แถวบน ชื่อ(8) ผล(2) ลบ(2) / แถวล่าง หน่วยกิต(3) คะแนน(4) เกรด(5) */
   .course{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:12px 0}

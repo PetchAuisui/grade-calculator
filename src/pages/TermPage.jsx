@@ -32,7 +32,7 @@ export default function TermPage() {
     <>
       <Link to="/terms" className="back"><Icon name="back" /> เทอมทั้งหมด</Link>
       <div className="cols">
-      <div className="card">
+      <div className="card term-main">
         <div className="term-head">
           <input className="tname" aria-label="ชื่อเทอม" value={term.name} placeholder="ชื่อเทอม" onChange={(e) => updateTerm(id, { name: e.target.value })} />
           <button className="ghost icon-btn" title="ลบเทอม" aria-label="ลบเทอม" onClick={() => { if (confirm(`ลบ "${term.name}" ?`)) { deleteTerm(id); nav('/terms') } }}><Icon name="trash" size="1.2em" /></button>
