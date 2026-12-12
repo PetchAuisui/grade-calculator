@@ -60,7 +60,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .icon-btn{min-width:var(--control-h);padding:0}
 
 .icon{vertical-align:-.18em;flex:none}
-h1,h2,h3,button,.back,.intro li,.rev b{display:inline-flex;align-items:center;gap:.45em}
+h1,h2,h3,button,.back,.rev b{display:inline-flex;align-items:center;gap:.45em}
 button{justify-content:center}
 h3{display:flex}
 
@@ -244,16 +244,18 @@ table.scale tr.special .gchip{min-width:44px}
 .side{position:sticky;top:16px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
-/* ===== Login (เดิม) ===== */
-.auth{width:100%;max-width:440px;margin:0 auto;padding:24px;display:grid;gap:10px}
-.auth h2{margin:0}
-.auth .hint{margin:0 0 4px}
+/* ===== Login ===== */
+.auth{width:100%;max-width:420px;margin:0 auto;padding:24px;display:grid;gap:14px}
 .auth label{font-size:.85rem;color:var(--muted);display:grid;gap:4px}
-.login-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:calc(100vh - 160px)}
-.intro h2{font-size:1.8rem;line-height:1.3;margin-bottom:16px}
-.intro ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;color:var(--muted)}
-.intro li{display:flex;align-items:center;gap:.7em;font-size:1.05rem}
-.intro li .icon{color:var(--accent)}
+.auth label small{font-size:inherit;opacity:.8}
+.auth-mode{display:grid;grid-template-columns:1fr 1fr;margin-bottom:4px}
+.block{width:100%;margin-top:4px}
+.center{text-align:center;margin:0}
+.login-wrap{display:grid;grid-template-columns:1fr minmax(0,420px);gap:56px;align-items:center;max-width:960px;margin:0 auto;min-height:calc(100vh - 180px)}
+.intro h2{display:block;font-size:2rem;line-height:1.25;margin-bottom:24px;letter-spacing:-.01em}
+.intro ul{list-style:none;padding:0;margin:0;display:grid;gap:14px;color:var(--muted)}
+.intro li{display:flex;align-items:center;gap:.8em;font-size:1rem}
+.intro-ic{width:2.4rem;height:2.4rem;border-radius:var(--radius);background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
 
 /* ===== Modal ===== */
 .modal-bg{position:fixed;inset:0;background:rgba(10,12,20,.5);display:grid;place-items:center;padding:16px;z-index:50}
