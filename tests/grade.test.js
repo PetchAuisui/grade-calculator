@@ -30,6 +30,20 @@ test('gradeOf: เลือกเกรดเองชนะคะแนน แ�
   assert.notEqual(gradeOf(course(1, 10), scale).g, 'S')
 })
 
+test('gradeOf: คะแนนต่ำกว่าขั้นต่ำทุกเกรดได้เกรดต่ำสุด ไม่ใช่ยังไม่ออกเกรด', () => {
+  assert.equal(gradeOf(course(3, -5), scale).g, 'F')
+  // ผู้ใช้ลบแถว F ออกจากตารางเกณฑ์ แล้วใส่คะแนน 30
+  const noF = scale.filter((s) => s.g !== 'F')
+  assert.equal(gradeOf(course(3, 30), noF).g, 'D')
+  const s = termStats(term('t', [course(3, 85), course(3, 30)]), noF)
+  assert.equal(s.pendCr, 0)
+  assert.equal(s.gpa, 2.5)
+})
+
+test('gradeOf: ตารางที่มีแต่ S/U ตัดเกรดจากคะแนนไม่ได้', () => {
+  assert.equal(gradeOf(course(3, 90), scale.filter((s) => s.nogpa)), null)
+})
+
 test('gradeOf: เกรดที่เลือกไว้แต่ไม่มีในตารางแล้ว ถือว่ายังไม่ออกเกรด', () => {
   assert.equal(gradeOf(course(3, 90, 'A+'), scale), null)
 })

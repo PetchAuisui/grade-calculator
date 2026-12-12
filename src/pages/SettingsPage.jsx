@@ -55,7 +55,7 @@ export default function SettingsPage() {
       )}
       <div className="card">
         <h3>ตารางเกณฑ์เกรด</h3>
-        <p className="hint">เกรดคำนวณจากคะแนนขั้นต่ำสูงสุดที่คะแนนถึง ค่าเริ่มต้นเป็นเกณฑ์ 4.0</p>
+        <p className="hint">เกรดคำนวณจากคะแนนขั้นต่ำสูงสุดที่คะแนนถึง (ต่ำกว่าทุกเกณฑ์ได้เกรดต่ำสุด) ค่าเริ่มต้นเป็นเกณฑ์ 4.0</p>
         <table>
           <thead><tr><th>เกรด</th><th>คะแนนขั้นต่ำ</th><th>แต้ม</th><th /></tr></thead>
           <tbody>
