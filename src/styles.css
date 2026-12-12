@@ -86,10 +86,17 @@ h3{display:flex}
 .login-btn:hover{text-decoration:none;background:var(--accent-soft)}
 .sync{font-size:.85rem;color:var(--muted);display:inline-flex;align-items:center;gap:.3em}
 .sync.error{color:var(--no)} .sync.saved{color:var(--ok)}
+.sync-btn.attention{color:var(--no);border-color:color-mix(in srgb,var(--no) 45%,transparent)}
+.sync-btn.attention:hover{background:color-mix(in srgb,var(--no) 10%,transparent);color:var(--no)}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .who{display:flex;align-items:center;gap:8px}
 .avatar{width:2.1rem;height:2.1rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600}
 .who-text{display:grid;line-height:1.25}
 .who-text small{color:var(--muted);font-size:.75rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar a,.topbar button,.sync,.who-text b{white-space:nowrap}
+/* จอไม่กว้างพอ: ส่วนบัญชีเหลือแค่ไอคอน (ชื่อปุ่มยังอยู่ใน aria-label/title) */
+@media(max-width:1000px){ .hide-md,.sync-label,.who-text{display:none} }
 @media(max-width:600px){
   .topbar-in{padding:8px 16px;gap:10px}
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;gap:0;justify-content:space-around;background:var(--surface);
@@ -98,7 +105,6 @@ h3{display:flex}
   .tabs a .icon{width:1.45em;height:1.45em}
   .tabs a.active{background:transparent}
   .tabs a.active .icon{stroke-width:2.4}
-  .sync-label,.who-text{display:none}
 }
 
 /* ===== Stats ===== */
@@ -196,7 +202,9 @@ table.plain tfoot td{border-bottom:none;font-weight:600}
 .f-del:hover{color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
 .add-row{width:100%;margin-top:12px;border-style:dashed;color:var(--muted)}
 .add-row:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
-@media(max-width:600px){
+/* ตัดสินจากความกว้างของการ์ด ไม่ใช่ของจอ: จอ 820-1100px การ์ดอยู่คู่กับแผงเป้าหมายและแคบพอๆ กับมือถือ */
+.term-main{container-type:inline-size}
+@container (max-width: 560px){
   .course-head{display:none}
   /* 12 คอลัมน์: แถวบน ชื่อ(8) ผล(2) ลบ(2) / แถวล่าง หน่วยกิต(3) คะแนน(4) เกรด(5) */
   .course{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:12px 0}
@@ -277,4 +285,4 @@ table.scale tr.special .gchip{min-width:44px}
   .goal-inputs{grid-template-columns:1fr}
   .hide-sm{display:none}
 }
-@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
