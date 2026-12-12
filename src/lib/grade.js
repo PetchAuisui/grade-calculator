@@ -35,7 +35,10 @@ export const isDraft = (t) => t.status === 'draft'
 export function gradeOf(course, scale) {
   if (course.grade && course.grade !== 'auto') return scale.find((s) => s.g === course.grade) || null
   if (course.score == null) return null
-  return gpaScale(scale).sort((a, b) => b.min - a.min).find((s) => course.score >= s.min) || null
+  const byMin = gpaScale(scale).sort((a, b) => b.min - a.min)
+  // ใส่คะแนนแล้วต้องได้เกรดเสมอ: ต่ำกว่าขั้นต่ำทุกเกรด (เช่น ลบแถว F ออก หรือพิมพ์ติดลบ) ได้เกรดต่ำสุด
+  // ไม่อย่างนั้นวิชานี้จะถูกนับเป็น "ยังไม่ออกเกรด" ทั้ง GPA และการคำนวณเป้าหมาย
+  return byMin.find((s) => course.score >= s.min) || byMin.at(-1) || null
 }
 
 // cr/pts = เฉพาะวิชาที่มีเกรดแล้ว, pendCr = หน่วยกิตวิชาที่ยังไม่ออกเกรด
