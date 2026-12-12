@@ -18,20 +18,25 @@ const SYNC = {
 
 function Account() {
   const { user } = useAuth()
-  const { sync, logout } = useStore()
+  const { sync, syncNow, logout } = useStore()
+  const busy = sync === 'loading' || sync === 'saving'
   if (!cloudEnabled) return null
   if (!user) return <NavLink to="/login" className="login-btn">เข้าสู่ระบบ</NavLink>
   return (
     <div className="account">
-      <span className={`sync ${sync}`} role="status" title={SYNC[sync]?.[1]}>
+      <span className={`sync ${sync}`} role="status" title={sync === 'error' ? 'ซิงก์ไม่สำเร็จ แอปจะลองใหม่เองอัตโนมัติ' : SYNC[sync]?.[1]}>
         <Icon name={SYNC[sync]?.[0] ?? 'cloud'} /> <span className="sync-label">{SYNC[sync]?.[1]}</span>
       </span>
+      <button className={`ghost sync-btn ${sync === 'error' ? 'attention' : ''}`} onClick={syncNow} disabled={busy}
+        aria-label="ซิงก์อีกครั้ง" title={sync === 'error' ? 'ลองซิงก์ใหม่ตอนนี้' : 'ดึงข้อมูลล่าสุดจากคลาวด์'}>
+        <Icon name="refresh" className={busy ? 'spin' : ''} /><span className="hide-md">ซิงก์อีกครั้ง</span>
+      </button>
       <div className="who" title={user.email}>
         <span className="avatar" aria-hidden="true">{displayName(user).charAt(0).toUpperCase()}</span>
         <span className="who-text"><b>{displayName(user)}</b><small>{user.email}</small></span>
       </div>
       <button className="ghost" onClick={logout} aria-label="ออกจากระบบ" title="ออกจากระบบ">
-        <Icon name="logout" /><span className="hide-sm">ออกจากระบบ</span>
+        <Icon name="logout" /><span className="hide-md">ออกจากระบบ</span>
       </button>
     </div>
   )
