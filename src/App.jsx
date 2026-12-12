@@ -1,5 +1,5 @@
 import Icon from './icons'
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import TermsPage from './pages/TermsPage'
 import TermPage from './pages/TermPage'
 import GpaxPage from './pages/GpaxPage'
@@ -23,37 +23,48 @@ function Account() {
   if (!user) return <NavLink to="/login" className="login-btn">เข้าสู่ระบบ</NavLink>
   return (
     <div className="account">
-      <span className={`sync ${sync}`} title={user.email}><Icon name={SYNC[sync]?.[0] ?? 'cloud'} /> {SYNC[sync]?.[1]}</span>
+      <span className={`sync ${sync}`} role="status" title={SYNC[sync]?.[1]}>
+        <Icon name={SYNC[sync]?.[0] ?? 'cloud'} /> <span className="sync-label">{SYNC[sync]?.[1]}</span>
+      </span>
       <div className="who" title={user.email}>
-        <span className="avatar">{displayName(user).charAt(0).toUpperCase()}</span>
+        <span className="avatar" aria-hidden="true">{displayName(user).charAt(0).toUpperCase()}</span>
         <span className="who-text"><b>{displayName(user)}</b><small>{user.email}</small></span>
       </div>
-      <button className="ghost" onClick={logout}>ออกจากระบบ</button>
+      <button className="ghost" onClick={logout} aria-label="ออกจากระบบ" title="ออกจากระบบ">
+        <Icon name="logout" /><span className="hide-sm">ออกจากระบบ</span>
+      </button>
     </div>
   )
 }
 
 export default function App() {
   return (
-    <div className="wrap">
-      <header>
-        <h1><Icon name="cap" size="1.3em" /> คำนวณเกรด</h1>
-        <Account />
-        <nav>
-          <NavLink to="/terms"><Icon name="book" /> เทอม</NavLink>
-          <NavLink to="/gpax"><Icon name="trophy" /> GPAX</NavLink>
-          <NavLink to="/settings"><Icon name="sliders" /> ตั้งค่า</NavLink>
-        </nav>
+    <>
+      <header className="topbar">
+        <div className="topbar-in">
+          <Link to="/terms" className="brand">
+            <span className="brand-mark"><Icon name="cap" size="1.15em" /></span> คำนวณเกรด
+          </Link>
+          {/* จอเล็กแถบนี้ย้ายไปอยู่ด้านล่างจอแบบแท็บของแอปมือถือ */}
+          <nav className="tabs" aria-label="เมนูหลัก">
+            <NavLink to="/terms"><Icon name="book" /> เทอม</NavLink>
+            <NavLink to="/gpax"><Icon name="trophy" /> GPAX</NavLink>
+            <NavLink to="/settings"><Icon name="sliders" /> ตั้งค่า</NavLink>
+          </nav>
+          <Account />
+        </div>
       </header>
-      <Routes>
-        <Route path="/" element={<Navigate to="/terms" replace />} />
-        <Route path="/terms" element={<TermsPage />} />
-        <Route path="/terms/:id" element={<TermPage />} />
-        <Route path="/gpax" element={<GpaxPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="*" element={<Navigate to="/terms" replace />} />
-      </Routes>
-    </div>
+      <main className="wrap">
+        <Routes>
+          <Route path="/" element={<Navigate to="/terms" replace />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/terms/:id" element={<TermPage />} />
+          <Route path="/gpax" element={<GpaxPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="*" element={<Navigate to="/terms" replace />} />
+        </Routes>
+      </main>
+    </>
   )
 }
