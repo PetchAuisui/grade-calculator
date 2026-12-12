@@ -217,14 +217,12 @@ table.plain tfoot td{border-bottom:none;font-weight:600}
 .rev .ok{border-color:var(--ok)} .rev .no{border-color:var(--no)} .rev .warn{border-color:var(--warn)}
 .rev .info{border-color:var(--line-strong);color:var(--muted)}
 
-/* ===== GPAX (เดิม) ===== */
-.bars{margin-top:16px;display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:.85rem}
-.bar .track{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
-.bar .fill{height:100%;background:var(--accent);border-radius:99px}
-.bar .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
-.check{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.9rem;color:var(--muted)}
-.check input{width:1.1rem;height:1.1rem;min-height:0;accent-color:var(--accent)}
+/* ===== GPAX ===== */
+.gpa-cell{display:flex;align-items:center;gap:10px}
+.gpa-cell .meter{flex:1;min-width:60px}
+.term-col{white-space:nowrap}
+.check{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.9rem;color:var(--muted);cursor:pointer;min-height:32px}
+.check input{width:1.1rem;height:1.1rem;min-height:0;accent-color:var(--accent);cursor:pointer}
 
 /* ===== Layout ===== */
 .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -260,7 +258,6 @@ table.plain tfoot td{border-bottom:none;font-weight:600}
   .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))} /* เว้นที่ให้แถบเมนูล่าง */
   .card{padding:16px}
   .summary{gap:8px}.stat{padding:10px}.stat b{font-size:1.3rem}
-  .bar{grid-template-columns:76px 1fr 40px}
   .goal-inputs{grid-template-columns:1fr}
   .hide-sm{display:none}
 }
