@@ -68,7 +68,7 @@ h3{display:flex}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
 .page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 14px}
 .hint,.muted{color:var(--muted);font-size:.85rem;margin:0 0 10px}
-.empty{text-align:center;color:var(--muted);padding:28px 0}
+.empty{text-align:center;color:var(--muted);padding:32px 16px}
 .r{text-align:right} .c{text-align:center}
 .w36{width:44px}.w64{width:64px}.w70{width:76px}.w80{width:92px}.w100{width:112px}
 
@@ -114,13 +114,36 @@ h3{display:flex}
 .badge{display:inline-flex;align-items:center;gap:.3em;font-size:.75rem;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap}
 .badge.final{background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok)}
 .badge.draft{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
-.tag{margin-top:8px;font-size:.8rem;color:var(--warn)}
 
-/* ===== Terms (เดิม) ===== */
+/* ===== Meter ===== */
+.meter{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.meter.lg{height:10px}
+.meter span{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .3s}
+.meter.hi span{background:var(--ok)} .meter.lo span{background:var(--warn)} .meter.risk span{background:var(--no)}
+
+/* ===== Terms ===== */
+.overview{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:24px}
+.overview-main{display:grid;gap:8px}
+.overview-main .muted{margin:0}
+.eyebrow{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.hero-num{font-size:3.4rem;font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.facts-col{display:grid;border-left:1px solid var(--line);padding-left:24px}
+.facts{margin:0;display:grid}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--muted);font-size:.9rem}
+.facts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.more-link{display:inline-flex;align-items:center;gap:.35em;margin-top:10px;font-weight:500;font-size:.9rem;justify-self:start}
+.flip{transform:scaleX(-1)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.term-card{display:flex;flex-direction:column;gap:2px;color:var(--text);margin:0;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.term-card:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
-.term-card .big{font-size:2.5rem;font-weight:600;color:var(--accent);line-height:1.15;letter-spacing:-.02em;margin:6px 0 4px}
+.term-card{display:flex;flex-direction:column;gap:10px;color:var(--text);margin:0;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.term-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 4px 18px rgba(16,24,40,.08)}
+.term-gpa{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.term-gpa .muted{margin:0}
+.term-card .big{font-size:2.4rem;font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--text)}
+.term-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.term-meta b{color:var(--text)}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:.35em;font-size:.8rem;font-weight:500;color:var(--warn);
+  background:color-mix(in srgb,var(--warn) 12%,transparent);padding:3px 10px;border-radius:999px}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .term-name{font-weight:600;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card-top .rename{flex:1;min-width:0;font-weight:600;padding:3px 8px}
@@ -129,6 +152,14 @@ h3{display:flex}
 .menu button{border:none;justify-content:flex-start;width:100%;background:transparent;padding:8px 10px;font-size:.9rem;font-weight:400}
 .menu button:hover{background:var(--surface-2)}
 .menu button.danger{color:var(--no)}
+.empty{display:grid;justify-items:center;gap:8px}
+.empty>.icon{color:var(--accent)}
+.empty p{margin:0 0 6px}
+@media(max-width:700px){
+  .overview{grid-template-columns:1fr;gap:16px;padding:20px}
+  .facts-col{border-left:none;padding-left:0}
+  .hero-num{font-size:2.8rem}
+}
 
 /* ===== Term (เดิม) ===== */
 .back{display:inline-flex;margin-bottom:12px;font-size:.9rem;font-weight:500}
