@@ -19,6 +19,7 @@ src/
   auth.jsx         # login / session
   pages/           # หน้า Terms, Term, GPAX, Login, Settings
 supabase/schema.sql  # ตาราง + Row Level Security
+tests/               # unit test (npm test)
 ```
 
 ## รัน
@@ -26,6 +27,11 @@ supabase/schema.sql  # ตาราง + Row Level Security
 npm install
 cp .env.example .env.local   # ใส่ค่า Supabase (ข้ามได้ ถ้าไม่ตั้งแอปจะเก็บในเครื่องอย่างเดียว)
 npm run dev
+```
+
+## ทดสอบ
+```bash
+npm test   # unit test ของ src/lib/grade.js (ใช้ node:test ไม่ต้องลงอะไรเพิ่ม)
 ```
 
 ## ตั้งค่า Supabase (ฟรี)
