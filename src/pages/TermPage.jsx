@@ -1,7 +1,6 @@
 import Icon from '../icons'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '../store'
-import StatusBadge from '../components/StatusBadge'
 import {
   describeNeed, fmt, gpaxUpTo, gradeOf, isDraft, newCourse, requiredAvg, termStats, toNum, totals,
 } from '../lib/grade'
@@ -31,20 +30,20 @@ export default function TermPage() {
 
   return (
     <>
-      <Link to="/terms" className="back"><Icon name="back" /> กลับไปหน้าเทอม</Link>
+      <Link to="/terms" className="back"><Icon name="back" /> เทอมทั้งหมด</Link>
       <div className="cols">
       <div className="card">
         <div className="term-head">
-          <input className="tname" value={term.name} placeholder="ชื่อเทอม" onChange={(e) => updateTerm(id, { name: e.target.value })} />
-          <button className="ghost" title="ลบเทอม" aria-label="ลบเทอม" onClick={() => { if (confirm(`ลบ "${term.name}" ?`)) { deleteTerm(id); nav('/terms') } }}><Icon name="trash" size="1.2em" /></button>
+          <input className="tname" aria-label="ชื่อเทอม" value={term.name} placeholder="ชื่อเทอม" onChange={(e) => updateTerm(id, { name: e.target.value })} />
+          <button className="ghost icon-btn" title="ลบเทอม" aria-label="ลบเทอม" onClick={() => { if (confirm(`ลบ "${term.name}" ?`)) { deleteTerm(id); nav('/terms') } }}><Icon name="trash" size="1.2em" /></button>
         </div>
         <div className="status-row">
-          <span className="muted">สถานะเทอม</span>
-          <div className="seg">
-            <button type="button" className={!isDraft(term) ? 'on' : ''} onClick={() => updateTerm(id, { status: 'final' })}>
+          <span className="muted" id="status-label">สถานะเทอม</span>
+          <div className="seg" role="group" aria-labelledby="status-label">
+            <button type="button" className={!isDraft(term) ? 'on' : ''} aria-pressed={!isDraft(term)} onClick={() => updateTerm(id, { status: 'final' })}>
               <Icon name="check" size="1em" /> เกรดออกแล้ว
             </button>
-            <button type="button" className={isDraft(term) ? 'on' : ''} onClick={() => updateTerm(id, { status: 'draft' })}>
+            <button type="button" className={isDraft(term) ? 'on' : ''} aria-pressed={isDraft(term)} onClick={() => updateTerm(id, { status: 'draft' })}>
               <Icon name="flask" size="1em" /> ทดลอง
             </button>
           </div>
@@ -56,49 +55,60 @@ export default function TermPage() {
           <div className="stat"><b>{stats.allCr}</b><span>หน่วยกิตเทอมนี้</span></div>
         </div>
 
-        <table>
-          <thead>
-            <tr><th>รายวิชา</th><th>หน่วยกิต</th><th>คะแนน</th><th className="hide-sm">เกรด</th><th className="c">ผล</th><th /></tr>
-          </thead>
-          <tbody>
-            {term.courses.map((c) => {
-              const g = gradeOf(c, scale)
-              return (
-                <tr key={c.id}>
-                  <td><input value={c.name} placeholder="ชื่อวิชา" onChange={(e) => patchCourse(c.id, { name: e.target.value })} /></td>
-                  <td className="num w70"><input type="number" min="0" step="0.5" value={c.credit ?? ''} onChange={(e) => patchCourse(c.id, { credit: toNum(e.target.value) })} /></td>
-                  <td className="num w80"><input type="number" min="0" max="100" step="0.01" placeholder="0-100" value={c.score ?? ''} onChange={(e) => patchCourse(c.id, { score: toNum(e.target.value) })} /></td>
-                  <td className="hide-sm w100">
-                    <select value={c.grade} onChange={(e) => patchCourse(c.id, { grade: e.target.value })}>
-                      <option value="auto">อัตโนมัติ</option>
-                      {scale.map((s) => <option key={s.g} value={s.g}>{s.g}</option>)}
-                    </select>
-                  </td>
-                  <td className="gcell w64">{g ? <>{g.g}<small>{g.nogpa ? (g.pass ? 'ผ่าน' : 'ไม่ผ่าน') : fmt(g.pt, 1)}</small></> : '–'}</td>
-                  <td className="w36"><button className="ghost" title="ลบวิชา" onClick={() => setCourses(term.courses.filter((x) => x.id !== c.id))}><Icon name="x" /></button></td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-        <div className="actions"><button onClick={() => setCourses([...term.courses, newCourse()])}><Icon name="plus" /> เพิ่มวิชา</button></div>
+        <div className="course-head" aria-hidden="true">
+          <span>รายวิชา</span><span className="r">หน่วยกิต</span><span className="r">คะแนน</span><span>เกรด</span><span className="c">ผล</span><span />
+        </div>
+        <ul className="courses">
+          {term.courses.map((c, i) => {
+            const g = gradeOf(c, scale)
+            const label = c.name || `วิชาที่ ${i + 1}`
+            return (
+              <li className="course" key={c.id}>
+                <label className="f-name"><span className="lbl">ชื่อวิชา</span>
+                  <input value={c.name} placeholder={`วิชาที่ ${i + 1}`} onChange={(e) => patchCourse(c.id, { name: e.target.value })} />
+                </label>
+                <label className="f-credit"><span className="lbl">หน่วยกิต</span>
+                  <input type="number" inputMode="decimal" min="0" step="0.5" value={c.credit ?? ''} onChange={(e) => patchCourse(c.id, { credit: toNum(e.target.value) })} />
+                </label>
+                <label className="f-score"><span className="lbl">คะแนน</span>
+                  <input type="number" inputMode="decimal" min="0" max="100" step="0.01" placeholder="0–100" value={c.score ?? ''} onChange={(e) => patchCourse(c.id, { score: toNum(e.target.value) })} />
+                </label>
+                <label className="f-grade"><span className="lbl">เกรด</span>
+                  <select value={c.grade} onChange={(e) => patchCourse(c.id, { grade: e.target.value })}>
+                    <option value="auto">ตามคะแนน</option>
+                    {scale.map((s) => <option key={s.g} value={s.g}>{s.g}</option>)}
+                  </select>
+                </label>
+                <div className="f-result">
+                  {g ? (
+                    <span className={`gchip ${g.nogpa ? (g.pass ? 'pass' : 'fail') : ''}`}>
+                      {g.g}<small>{g.nogpa ? (g.pass ? 'ผ่าน' : 'ไม่ผ่าน') : fmt(g.pt, 1)}</small>
+                    </span>
+                  ) : <span className="gchip none" title="ยังไม่มีเกรด">–<span className="sr-only">ยังไม่มีเกรด</span></span>}
+                </div>
+                <button className="ghost icon-btn f-del" title="ลบวิชา" aria-label={`ลบ ${label}`} onClick={() => setCourses(term.courses.filter((x) => x.id !== c.id))}><Icon name="x" /></button>
+              </li>
+            )
+          })}
+        </ul>
+        <button className="add-row" onClick={() => setCourses([...term.courses, newCourse()])}><Icon name="plus" /> เพิ่มวิชา</button>
       </div>
 
       <div className="card side">
-        <h3><Icon name="repeat" /> คำนวณย้อนกลับ: ต้องได้เกรดเท่าไรถึงจะได้ตามเป้า</h3>
-        <p className="hint">เว้นคะแนน/เกรดว่างไว้สำหรับวิชาที่ยังไม่ออกผล แล้วเว็บจะคำนวณว่าวิชาเหล่านั้นต้องได้เท่าไร</p>
+        <h3><Icon name="target" /> ต้องได้เกรดเท่าไรถึงจะถึงเป้า</h3>
+        <p className="hint">เว้นคะแนนของวิชาที่ยังไม่ออกผลไว้ แล้วใส่เป้าหมาย แอปจะบอกว่าวิชาเหล่านั้นต้องได้เฉลี่ยเท่าไร</p>
         <div className="goal-inputs">
           <label>เป้า GPA เทอมนี้
-            <input type="number" min="0" step="0.01" placeholder="เช่น 3.50" value={term.target ?? ''} onChange={(e) => updateTerm(id, { target: toNum(e.target.value) })} />
+            <input type="number" inputMode="decimal" min="0" step="0.01" placeholder="เช่น 3.50" value={term.target ?? ''} onChange={(e) => updateTerm(id, { target: toNum(e.target.value) })} />
           </label>
           <label>เป้า GPAX รวมทุกเทอม
-            <input type="number" min="0" step="0.01" placeholder="เช่น 3.25" value={term.targetX ?? ''} onChange={(e) => updateTerm(id, { targetX: toNum(e.target.value) })} />
+            <input type="number" inputMode="decimal" min="0" step="0.01" placeholder="เช่น 3.25" value={term.targetX ?? ''} onChange={(e) => updateTerm(id, { targetX: toNum(e.target.value) })} />
           </label>
         </div>
-        <div className="rev">
-          {stats.pendCr <= 0 && <div className="info">ไม่มีวิชาที่ยังไม่มีเกรดในเทอมนี้</div>}
+        <div className="rev" aria-live="polite">
+          {stats.pendCr <= 0 && <div className="info">ทุกวิชาในเทอมนี้มีเกรดแล้ว เว้นคะแนนวิชาที่ยังไม่ออกผลเพื่อคำนวณ</div>}
           {stats.pendCr > 0 && !goals.length && <div className="info">ใส่เป้าหมายด้านบนเพื่อดูผล</div>}
-          {goals.map((g) => <div key={g.label} className={g.level}><b><Icon name={g.icon} /> {g.label}:</b> {g.text}</div>)}
+          {goals.map((g) => <div key={g.label} className={g.level}><b><Icon name={g.icon} /> {g.label}</b><span>{g.text}</span></div>)}
         </div>
       </div>
       </div>

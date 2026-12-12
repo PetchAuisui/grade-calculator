@@ -161,30 +161,59 @@ h3{display:flex}
   .hero-num{font-size:2.8rem}
 }
 
-/* ===== Term (เดิม) ===== */
-.back{display:inline-flex;margin-bottom:12px;font-size:.9rem;font-weight:500}
-.term-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}
-.tname{font-size:1.2rem;font-weight:600;border-color:transparent;background:transparent;flex:1}
+/* ===== Term ===== */
+.back{display:inline-flex;margin-bottom:12px;font-size:.9rem;font-weight:500;min-height:32px}
+.term-head{display:flex;gap:8px;align-items:center;margin:-6px -6px 10px -10px}
+.tname{font-size:1.25rem;font-weight:600;border-color:transparent;background:transparent;flex:1}
 .tname:hover{border-color:var(--line-strong)}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
-th{font-weight:500;color:var(--muted);text-align:left;font-size:.78rem;padding:0 4px 6px}
+th{font-weight:500;color:var(--muted);text-align:left;font-size:.8rem;padding:0 4px 6px}
 td{padding:3px 4px}
-table.plain td,table.plain th{padding:8px 6px;border-bottom:1px solid var(--line)}
+table.plain td,table.plain th{padding:10px 8px;border-bottom:1px solid var(--line)}
 table.plain tbody tr:hover{background:var(--surface-2)}
 table.plain tfoot td{border-bottom:none;font-weight:600}
-.gcell{font-weight:600;text-align:center;white-space:nowrap}
-.gcell small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
-.status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .status-row .muted{margin:0}
 .seg{display:inline-flex;padding:3px;gap:3px;background:var(--surface-2);border-radius:var(--radius)}
 .seg button{border:none;background:transparent;color:var(--muted);min-height:calc(var(--control-h) - 6px)}
+.seg button:hover{background:transparent;color:var(--text)}
 .seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+
+/* รายวิชา: จอกว้างเป็นแถวแบบตาราง จอเล็กแต่ละวิชาเป็นการ์ด */
+.sr-only,.course .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.course-head,.course{display:grid;grid-template-columns:minmax(0,1fr) 76px 92px 120px 60px 44px;gap:8px;align-items:center}
+.course-head{font-size:.8rem;color:var(--muted);padding:0 0 6px;border-bottom:1px solid var(--line)}
+.course-head span:nth-child(-n+3){padding:0 10px}.course-head span:nth-child(4){padding-left:10px}
+.courses{list-style:none;margin:0;padding:0}
+.course{padding:8px 0;border-bottom:1px solid var(--line)}
+.course label{display:block;min-width:0}
+.course .f-credit input,.course .f-score input{text-align:right}
+.f-result{display:flex;justify-content:center}
+.gchip{display:inline-grid;justify-items:center;min-width:44px;padding:2px 6px;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--accent);font-weight:600;line-height:1.2}
+.gchip small{font-weight:400;font-size:.72rem;color:var(--muted)}
+.gchip.pass{background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok)}
+.gchip.fail{background:color-mix(in srgb,var(--no) 12%,transparent);color:var(--no)}
+.gchip.none{background:transparent;color:var(--muted);font-weight:400}
+.f-del:hover{color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
+.add-row{width:100%;margin-top:12px;border-style:dashed;color:var(--muted)}
+.add-row:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+@media(max-width:600px){
+  .course-head{display:none}
+  /* 12 คอลัมน์: แถวบน ชื่อ(8) ผล(2) ลบ(2) / แถวล่าง หน่วยกิต(3) คะแนน(4) เกรด(5) */
+  .course{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:12px 0}
+  .course .lbl{position:static;width:auto;height:auto;clip:auto;display:block;font-size:.75rem;color:var(--muted);margin-bottom:2px}
+  .f-name{grid-area:1/1/2/9}.f-result{grid-area:1/9/2/11;align-self:end;padding-bottom:2px}.f-del{grid-area:1/11/2/13;justify-self:end;align-self:end}
+  .f-credit{grid-area:2/1/3/4}.f-score{grid-area:2/4/3/8}.f-grade{grid-area:2/8/3/13}
+  .gchip{min-width:0;width:100%}
+  .courses{margin-top:4px}
+  .add-row{margin-top:2px}
+}
 
 /* ===== Goals ===== */
 .goal-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .goal-inputs label{font-size:.85rem;color:var(--muted);display:grid;gap:4px}
 .rev{margin-top:12px;display:grid;gap:8px}
-.rev div{padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);font-size:.9rem;border-left:4px solid var(--warn)}
+.rev div{display:grid;gap:2px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);font-size:.9rem;border-left:4px solid var(--warn)}
 .rev .ok{border-color:var(--ok)} .rev .no{border-color:var(--no)} .rev .warn{border-color:var(--warn)}
 .rev .info{border-color:var(--line-strong);color:var(--muted)}
 
